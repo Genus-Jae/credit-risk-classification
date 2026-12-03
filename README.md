@@ -21,6 +21,8 @@
 5. 불균형 처리: SMOTE 오버샘플링
 6. 하이퍼파라미터 튜닝: Optuna
 
+<p align="center"><img src="images/eda_checking_account.png" width="480"><br><sub>당좌 계좌 잔고가 적을수록(little) 위험 고객 비율이 높음</sub></p>
+
 ## 결과 (테스트셋)
 
 | 모델 | 정확도 | 재현율 | F1 |
@@ -30,9 +32,14 @@
 | XGBoost | 0.745 | 0.533 | 0.557 |
 | **Optuna 튜닝 XGBoost** | 0.750 | **0.600** | **0.590** |
 
+<p align="center"><img src="images/model_comparison.png" width="640"><br><sub>노트북의 테스트셋 결과값으로 다시 그린 비교 그래프</sub></p>
+
+<p align="center"><img src="images/confusion_matrix_logistic.png" width="380"> <img src="images/feature_importance.png" width="420"><br><sub>(왼쪽) 로지스틱 회귀 혼동행렬: 위험 고객 60명 중 13명만 탐지 · (오른쪽) 랜덤포레스트 특성 중요도</sub></p>
+
 - 로지스틱 회귀는 정확도 73%였지만 위험 고객을 22%밖에 잡지 못했습니다. 정확도만 보면 안 되는 이유를 수치로 확인했습니다.
 - 튜닝한 XGBoost가 위험 고객 재현율을 0.60까지 올렸습니다.
 - 의사결정나무와 앙상블은 학습 정확도 1.0, 테스트 0.70~0.77로 과적합을 확인했습니다.
+- 랜덤포레스트 기준으로 **대출 금액, 당좌 계좌 잔고, 대출 기간, 나이** 순으로 위험 판단에 중요했습니다.
 - SMOTE는 이 데이터에서는 오히려 테스트 F1이 낮아져(0.50), 오버샘플링이 항상 효과적이지 않다는 점도 확인했습니다.
 
 ## 금융 실무와의 연결
